@@ -28,9 +28,9 @@ from chapters import BIBLIOGRAPHY, CHAPTERS, SHORT_TITLE, TITLE  # noqa: E402
 
 PAGES = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8-sig")) if len(sys.argv) > 1 else {}
 
-# Students. ⟦ ⟧ = to confirm (USNs, guides).
-A_NAME, A_USN = "Sumanth B Hegde", "⟦1RV25MC103⟧"
-B_NAME, B_USN = "Pavan Naik", "⟦USN⟧"
+# Students. ⟦ ⟧ = to confirm (guides).
+A_NAME, A_USN = "Sumanth Bhaskar Hegde", "1RV25MC103"
+B_NAME, B_USN = "Pavan Mohan Naik", "1RV25MC066"
 INT_GUIDE, INT_DESIG = "⟦Internal guide name⟧", "⟦Designation⟧"
 TEXT_WIDTH_CM = 16.4
 MAX_FIG_HEIGHT_CM = 17.5

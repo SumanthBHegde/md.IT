@@ -1,6 +1,6 @@
 # md.IT internship report (RVCE MCA462N)
 
-The academic internship report for md.IT: Sumanth B Hegde and Pavan Naik, Internship on Cloud Technologies, Women in Cloud Center of Excellence in India, RV College of Engineering, December 2026.
+The academic internship report for md.IT: Sumanth Bhaskar Hegde (1RV25MC103) and Pavan Mohan Naik (1RV25MC066), Internship on Cloud Technologies, Women in Cloud Center of Excellence in India, RV College of Engineering, December 2026.
 
 - **Report:** `RVCE_MCA462N_Internship_Report_mdIT.docx` (to edit and submit) and `.pdf` (to read). 42 pages: front matter, 9 chapters, appendix and bibliography.
 - **Still to do:** see the next section; the parts to fill in are highlighted yellow in the .docx.
@@ -8,10 +8,9 @@ The academic internship report for md.IT: Sumanth B Hegde and Pavan Naik, Intern
 ## Still to do before submitting
 
 1. **Screenshots:** the 13 boxes in Chapter 6 (Fig. 6.1 to 6.13). See [SCREENSHOTS_PROMPT.md](SCREENSHOTS_PROMPT.md).
-2. **USNs:** Sumanth's (1RV25MC103 is used, to confirm) and Pavan's. They appear on the cover, certificate, declaration and acknowledgement.
-3. **Guides:** the internal guide's name and designation; confirm the external guide (B. K. Srinivas is used).
-4. **CoE certificate:** a scan of the WiC CoE completion certificate, on the page after the department certificate.
-5. **Programme:** confirm that both members attended the 10 to 21 August 2026 programme (Table 1.1 and Appendix A).
+2. **Guides:** the internal guide's name and designation; confirm the external guide (B. K. Srinivas is used).
+3. **CoE certificate:** a scan of the WiC CoE completion certificate, on the page after the department certificate.
+4. **Programme:** confirm that both members attended the 10 to 21 August 2026 programme (Table 1.1 and Appendix A).
 
 ## Files
 
