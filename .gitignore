@@ -25,3 +25,6 @@ k8s/**/secret.env
 infra/azure.env
 infra/.kube/
 k8s/.deploy/
+
+# Internship report: Mermaid is downloaded by render_diagrams.py
+docs/internship-report/assets/diagrams/mermaid.min.js

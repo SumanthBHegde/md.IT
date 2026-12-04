@@ -1,0 +1,25 @@
+flowchart TB
+  subgraph TF["Azure, built by Terraform"]
+    ACR["Azure Container<br/>Registry"]
+    subgraph AKS["AKS cluster, one B2s node"]
+      subgraph NS["Namespace mdit"]
+        GW["Gateway mdit<br/>HTTPS listener + HTTP 301"] --> RT["HTTPRoutes<br/>/ and /api"]
+        RT --> FE["Deployment frontend<br/>2 replicas"]
+        RT --> BE["Deployment backend<br/>2 replicas"]
+        J["Job mdit-migrate"]
+        P["BackendTrafficPolicies<br/>buffer, rate limits, 60 s"]
+      end
+      CM["cert-manager<br/>Let's Encrypt"]
+      EG["Envoy Gateway<br/>controller"]
+    end
+    MY[("MySQL Flexible Server<br/>B1ms, TLS")]
+    SA[("Storage account<br/>blob container")]
+  end
+  ST[("tfstate storage<br/>kept between reviews")]
+  BE --> MY
+  J --> MY
+  BE --> SA
+  ACR -. "image pull secret" .-> FE
+  ACR -. "image pull secret" .-> BE
+  CM -. certificate .-> GW
+  TF -. state .-> ST

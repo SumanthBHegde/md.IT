@@ -1,0 +1,62 @@
+erDiagram
+  USERS ||--o{ PROJECTS : owns
+  USERS ||--o{ SESSIONS : "signed-in browsers"
+  USERS ||--o{ USER_BLOBS : "may read"
+  PROJECTS ||--o{ DOCUMENTS : contains
+  DOCUMENTS ||--o{ VERSIONS : "linear history"
+  VERSIONS ||--o{ VERSION_IMAGES : uses
+  VERSIONS }o--|| BLOBS : "content_hash"
+  VERSION_IMAGES }o--|| BLOBS : hash
+  USER_BLOBS }o--|| BLOBS : hash
+  VERSIONS |o--o| VERSIONS : parent
+  USERS {
+    bigint id PK
+    char public_id UK
+    string provider "github, google, dev"
+    string provider_user_id
+    string email
+  }
+  SESSIONS {
+    bigint id PK
+    char token_hash UK "SHA-256 of cookie"
+    bigint user_id FK
+    datetime expires_at
+  }
+  PROJECTS {
+    bigint id PK
+    char public_id UK
+    bigint user_id FK
+    string name
+  }
+  DOCUMENTS {
+    bigint id PK
+    char public_id UK
+    bigint project_id FK
+    string path
+    int next_number
+  }
+  VERSIONS {
+    bigint id PK
+    char public_id UK
+    bigint document_id FK
+    bigint parent_version_id FK
+    int number
+    char content_hash FK
+    string message
+  }
+  BLOBS {
+    char hash PK "SHA-256"
+    bigint size
+    string content_type
+  }
+  USER_BLOBS {
+    bigint user_id PK
+    char hash PK
+    string content_type
+  }
+  VERSION_IMAGES {
+    bigint id PK
+    bigint version_id FK
+    string path
+    char hash FK
+  }

@@ -6,3 +6,6 @@
 *.woff binary
 *.woff2 binary
 *.ico binary
+*.jpeg binary
+*.docx binary
+*.pdf binary
