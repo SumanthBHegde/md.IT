@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph B["User's browser"]
+    UI["React UI<br/>editor, tree, preview"] --> ST[("IndexedDB<br/>Dexie store")]
+    UI --> R["Renderer<br/>markdown-it, KaTeX,<br/>Mermaid, DOMPurify"]
+    ST --> SY["Sync and auth<br/>modules"]
+  end
+  SY -- "HTTPS /api<br/>(signed in only)" --> GW
+  UI -. "static files" .-> GW
+  subgraph K["Kubernetes cluster (local or AKS)"]
+    GW["Envoy Gateway<br/>TLS, rate limits,<br/>6 MiB buffer"] --> FE["Frontend pods<br/>nginx + SPA build"]
+    GW --> BE["Backend pods<br/>FastAPI + Uvicorn"]
+    MJ["Migration Job<br/>Alembic"]
+  end
+  BE --> DB[("MySQL 8.4<br/>Flexible Server")]
+  BE --> BL[("Azure Blob<br/>Storage")]
+  MJ --> DB
+  BE -. "OAuth 2.0" .-> OA["GitHub / Google"]

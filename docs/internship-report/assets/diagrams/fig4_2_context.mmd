@@ -1,0 +1,10 @@
+flowchart LR
+  W(["Writer<br/>(anonymous or signed in)"]) -- "documents, images,<br/>settings, commands" --> S(("md.IT<br/>system"))
+  S -- "live preview, exports,<br/>versions, notices" --> W
+  S -- "authorisation request" --> O(["GitHub / Google<br/>OAuth provider"])
+  O -- "identity (code, profile)" --> S
+  S -- "version text and images" --> C(["Azure Blob Storage"])
+  C -- "stored bytes" --> S
+  S -- "users, projects,<br/>versions metadata" --> M(["MySQL database"])
+  M -- "query results" --> S
+  D(["Developer"]) -- "git push, terraform,<br/>azure.sh" --> S

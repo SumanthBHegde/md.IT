@@ -1,0 +1,10 @@
+flowchart TB
+  D["Developer"] -- "branch + PR" --> GH["GitHub repository"]
+  GH --> CI["CI workflow<br/>lint, typecheck, tests,<br/>build, compose, k8s render,<br/>shellcheck"]
+  GH --> IF["Infra workflow<br/>terraform fmt + validate"]
+  CI -- "merge to main" --> G{"MDIT_CLUSTER<br/>= up?"}
+  G -- "no" --> N["Green skip<br/>with notice"]
+  G -- "yes" --> AP["Approval in<br/>prod environment"]
+  AP --> BP["Build and push images<br/>tagged with commit SHA to ACR"]
+  BP --> K["k8s_deploy.sh: delete Job,<br/>apply overlay, wait for<br/>migration, roll out"]
+  K --> L["Live site on AKS<br/>(HTTPS)"]

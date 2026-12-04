@@ -1,0 +1,43 @@
+erDiagram
+  direction LR
+  PROJECT ||--o{ FOLDER : contains
+  PROJECT ||--o{ DOCUMENT : contains
+  PROJECT ||--o{ IMAGE : contains
+  FOLDER ||--o{ FOLDER : nests
+  FOLDER ||--o{ DOCUMENT : holds
+  FOLDER ||--o{ IMAGE : holds
+  IMAGE ||--|| IMAGE_DATA : "bytes"
+  PROJECT {
+    string id PK
+    string name
+    string description
+    string cloudProjectId "set on first version"
+    number updatedAt
+  }
+  FOLDER {
+    string id PK
+    string projectId FK
+    string parentFolderId "'' at root"
+    string name
+  }
+  DOCUMENT {
+    string id PK
+    string projectId FK
+    string folderId
+    string name
+    string content
+    string cloudDocumentId
+    string headVersionId "parent of next save"
+    boolean dirty
+  }
+  IMAGE {
+    string id PK
+    string projectId FK
+    string folderId
+    string contentType
+    string sha256
+  }
+  IMAGE_DATA {
+    string id PK
+    bytes bytes
+  }

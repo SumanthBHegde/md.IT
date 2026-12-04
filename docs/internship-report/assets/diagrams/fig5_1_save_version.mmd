@@ -1,0 +1,30 @@
+sequenceDiagram
+  actor U as Writer
+  participant E as Editor / draft
+  participant S as Sync module
+  participant A as Backend API
+  participant Bl as Blob Storage
+  U->>E: Save version (optional message)
+  E->>E: flush pending autosave to IndexedDB
+  E->>S: saveVersion(docId, text, message)
+  alt project or document not linked yet
+    S->>A: POST /api/projects, POST .../documents
+    A-->>S: cloud ids (stored locally)
+  end
+  S->>S: SHA-256 of text and referenced images
+  loop each blob
+    S->>A: HEAD /api/blobs/{hash}
+    alt not stored for this user
+      S->>A: PUT /api/blobs/{hash}
+      A->>A: verify hash, lock blob row
+      A->>Bl: store bytes if missing
+    end
+  end
+  S->>A: POST /api/documents/{id}/versions<br/>(parent_version_id, content_hash, images)
+  alt parent is the latest version
+    A-->>S: 201 version vN
+    S-->>U: "Version saved · vN"
+  else another device saved first
+    A-->>S: 409 with latest version
+    S-->>U: Load latest / Save mine as a copy / Cancel
+  end
